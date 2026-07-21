@@ -41,7 +41,7 @@ export default function MenuScreen() {
       bounciness: 0,
       speed: 12
     }).start();
-  }, []);
+  }, [slideAnim]);
 
   const closeMenu = () => {
     Animated.timing(slideAnim, {

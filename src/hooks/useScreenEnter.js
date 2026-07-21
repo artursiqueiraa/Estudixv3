@@ -23,7 +23,7 @@ export function useScreenEnter() {
         easing: motion.easing.standard,
         useNativeDriver: true,
       }).start();
-    }, [])
+    }, [anim])
   );
 
   const style = {

@@ -112,7 +112,7 @@ export default function FocoScreen() {
       finishTimerSession();
     }
     return () => clearInterval(interval);
-  }, [timer.isRunning, timer.remainingSeconds]);
+  }, [timer.isRunning, timer.remainingSeconds, updateTimer, finishTimerSession]);
 
   useEffect(() => {
     const fraction = timer.totalSeconds > 0 ? timer.remainingSeconds / timer.totalSeconds : 0;
@@ -122,7 +122,7 @@ export default function FocoScreen() {
       easing: Easing.linear,
       useNativeDriver: false,
     }).start();
-  }, [timer.remainingSeconds, timer.totalSeconds]);
+  }, [timer.remainingSeconds, timer.totalSeconds, progressAnim]);
 
   const strokeDashoffset = progressAnim.interpolate({
     inputRange: [0, 1],
@@ -181,6 +181,8 @@ export default function FocoScreen() {
   // Recalcula a mensagem do Mentor só quando algo relevante muda de fato —
   // não a cada tick de segundo do timer (remainingMinutes já arredonda isso).
   const remainingMinutes = Math.ceil(timer.remainingSeconds / 60);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deps intencionalmente
+  // granulares (não `state` inteiro) para não recalcular a cada tick do timer.
   const mentor = useMemo(
     () => getMentorMessage(state, remainingMinutes),
     [

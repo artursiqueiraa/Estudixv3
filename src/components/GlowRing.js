@@ -27,7 +27,7 @@ export default function GlowRing({ size, color, progress, active }) {
       breathe.setValue(0);
     }
     return () => loop && loop.stop();
-  }, [active]);
+  }, [active, breathe]);
 
   const breatheScale = breathe.interpolate({ inputRange: [0, 1], outputRange: [1, 1.018] });
 

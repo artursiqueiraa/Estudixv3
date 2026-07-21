@@ -22,7 +22,7 @@ export default function PopIn({ visible, style, children }) {
         mass: 0.7,
       }).start();
     }
-  }, [visible]);
+  }, [visible, anim]);
 
   const scale = anim.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] });
 

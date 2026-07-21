@@ -21,7 +21,7 @@ export default function Toast({ message }) {
     } else {
       Animated.timing(anim, { toValue: 0, duration: motion.duration.fast, useNativeDriver: true }).start();
     }
-  }, [message]);
+  }, [message, anim]);
 
   if (!displayMessage) return null;
 

@@ -22,7 +22,7 @@ export default function MentorCard({ icon, message }) {
       duration: 260,
       useNativeDriver: true,
     }).start();
-  }, [message]);
+  }, [message, anim]);
 
   const contentStyle = {
     opacity: anim,

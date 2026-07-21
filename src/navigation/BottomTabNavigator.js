@@ -34,7 +34,7 @@ function TabIcon({ routeName, focused, color, size }) {
       speed: 22,
       bounciness: 6,
     }).start();
-  }, [focused]);
+  }, [focused, scale]);
 
   return (
     <View style={styles.iconWrap}>
